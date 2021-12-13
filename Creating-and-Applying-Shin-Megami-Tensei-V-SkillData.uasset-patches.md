@@ -18,7 +18,7 @@ For example, if you wanted to know how Wind Dracostrike is defined, you can look
 
 ## Making a patch
 
-Let's decide to make Agi hit 4 to 10 times and apply Mirage the enemy. Agi has ID 5, so we can start there.
+Let's decide to make Megidolaon hit 4 to 10 times and apply Mirage the enemy. Megidolaon has ID 75, so we can start there.
 
 SMTTools applies changes using the [JSON Patch format](http://jsonpatch.com/). If you're unfamiliar, it's a format we can use to create a change set that will modify only the parts we want of another JSON file.
 
@@ -28,37 +28,37 @@ In this file we can enter the following
 
 ```
 [
-  // Agidyne
-  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/5/MinHitCount", "value": 4 },
+  // Megidolaon
+  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/74/MinHitCount", "value": 4 },
 ```
 
-This defines the first patch operation. // Agidyne is just a comment to make it easier to read. The path is a little long, but right now all that we need to worry about is the very end. **5** is the ID of the skill we're changing, **MinHitCount** is the skill's property, and **4** is the value we are setting it to.
+This defines the first patch operation. // Megidolaon is just a comment to make it easier to read. The path is a little long, but right now all that we need to worry about is the very end. **74** is the index of the skill we're changing (Megidolaon is 75, but since the table is indexed at 0, all indexes are 1 less than their ID), **MinHitCount** is the skill's property, and **4** is the value we are setting it to.
 
 Continue by adding the following line:
 
 ```
-  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/5/MaxHitCount", "value": 10 },
+  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/74/MaxHitCount", "value": 10 },
 ```
 
 Same as before, but we replace the **MaxHitCount** instead. Finally, add the following lines:
 
 ```
-  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/5/IsMirage",    "value": true },
-  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/5/AilmentAcc",  "value": 100 },
+  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/74/IsMirage",    "value": true },
+  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/74/AilmentAcc",  "value": 100 },
 ]
 ```
 
-This time we had to add two properties. **IsMirage** says it applies the mirage ailment. **AilmentAcc** is the accuracy of the ailment part of the effect. Since Agidyne had no ailments before, this was 0%, so we instead set it to **100**, which makes testing easier.
+This time we had to add two properties. **IsMirage** says it applies the mirage ailment. **AilmentAcc** is the accuracy of the ailment part of the effect. Since Megidolaon had no ailments before, this was 0%, so we instead set it to **100**, which makes testing easier.
 
 In total, our patch looks like this:
 
 ```
 [
-  // Agidyne
-  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/5/MinHitCount", "value": 4 },
-  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/5/MaxHitCount", "value": 10 },
-  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/5/IsMirage",    "value": true },
-  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/5/AilmentAcc",  "value": 100 },
+  // Megidolaon
+  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/74/MinHitCount", "value": 4 },
+  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/74/MaxHitCount", "value": 10 },
+  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/74/IsMirage",    "value": true },
+  { "op": "replace", "path": "/Data/ParsedFromBinary/MyFmtData(0)/Entries/0/Fields/0/Entries/74/AilmentAcc",  "value": 100 },
 ]
 ```
 
